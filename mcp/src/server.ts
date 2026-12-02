@@ -21,6 +21,7 @@ import { registerStartDeliveryRunTool } from "./tools/startDeliveryRunTool.js";
 import { registerUploadTaskFileTool } from "./tools/uploadTaskFileTool.js";
 import { registerGetTaskTool } from "./tools/getTaskTool.js";
 import { registerUpdateTaskDescriptionTool } from "./tools/updateTaskDescriptionTool.js";
+import { registerUpdateTaskTitleTool } from "./tools/updateTaskTitleTool.js";
 import { registerAssignTaskTool } from "./tools/assignTaskTool.js";
 import { registerListSprintsTool } from "./tools/listSprintsTool.js";
 import { registerCreateSprintTool } from "./tools/createSprintTool.js";
@@ -172,6 +173,12 @@ export async function createRuntimeServer(options: RuntimeBootstrapOptions = {})
     client,
     logger: logger.child({ tool: "laviya_update_task_description" }),
     projectRoot: runtimeConfig.projectRoot
+  });
+
+  registerUpdateTaskTitleTool({
+    server,
+    client,
+    logger: logger.child({ tool: "laviya_update_task_title" })
   });
 
   registerAssignTaskTool({

@@ -131,6 +131,7 @@ Current MCP tool set includes both orchestration and local-direct task feed flow
 - `laviya_get_task`
 - `laviya_upload_task_file`
 - `laviya_update_task_description`
+- `laviya_update_task_title`
 - `laviya_assign_task`
 - `laviya_list_sprints`
 - `laviya_create_sprint`

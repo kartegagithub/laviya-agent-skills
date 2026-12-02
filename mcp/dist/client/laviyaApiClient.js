@@ -191,6 +191,15 @@ export class LaviyaApiClient {
             body: payload
         });
     }
+    async updateTaskTitle(payload) {
+        // Setting the same title again changes nothing, so a retry is safe.
+        return this.request({
+            method: "POST",
+            retryMode: "idempotent",
+            path: "/api/ai/UpdateTaskTitle",
+            body: payload
+        });
+    }
     async addTaskAssignees(payload) {
         return this.request({
             method: "POST",

@@ -11,6 +11,8 @@ import {
   assignTaskPayloadSchema,
   updateTaskDescription,
   updateTaskDescriptionPayloadSchema,
+  updateTaskTitle,
+  updateTaskTitlePayloadSchema,
   uploadTaskFile,
   uploadTaskFilePayloadSchema
 } from "../src/orchestration/taskContent.js";
@@ -146,6 +148,22 @@ test("assigns by e-mail and validates assignee payloads", async () => {
     projectID: 3,
     tasks: [{ title: "T", assigneeEmails: ["x"] }]
   }).success, false);
+});
+
+test("updates the task title with the trimmed text and keeps Turkish characters", async () => {
+  const { requests, restore } = installFetch(() => jsonResponse({ HasFailed: false, Data: { taskID: 5, title: "Şablonları iyileştir" } }));
+  try {
+    const result = await updateTaskTitle(createClient(), createLogger("error"), updateTaskTitlePayloadSchema.parse({ taskID: 5, title: "  Şablonları iyileştir " }));
+    assert.equal(requests[0]?.url.pathname, "/api/ai/UpdateTaskTitle");
+    assert.deepEqual(requests[0]?.body, { taskID: 5, title: "Şablonları iyileştir" });
+    assert.deepEqual(result, { taskID: 5, title: "Şablonları iyileştir" });
+  } finally {
+    restore();
+  }
+
+  assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "   " }).success, false);
+  assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "a".repeat(256) }).success, false);
+  assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5 }).success, false);
 });
 
 function createClient(): LaviyaApiClient {

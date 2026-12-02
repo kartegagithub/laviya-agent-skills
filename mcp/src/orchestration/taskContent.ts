@@ -38,6 +38,13 @@ export const updateTaskDescriptionPayloadSchema = z.object({
   ...fileListSchema.shape
 }).strict();
 
+export const MAX_TASK_TITLE_LENGTH = 255;
+
+export const updateTaskTitlePayloadSchema = z.object({
+  taskID: z.number().int().positive(),
+  title: z.string().trim().min(1).max(MAX_TASK_TITLE_LENGTH).describe("New title, plain text; trimmed, at most 255 characters.")
+}).strict();
+
 export const assignTaskPayloadSchema = z.object({
   taskID: z.number().int().positive(),
   assigneeEmails: z.array(z.string().trim().email()).max(MAX_ASSIGNEES).optional()
@@ -46,6 +53,7 @@ export const assignTaskPayloadSchema = z.object({
 
 export type UploadTaskFilePayload = z.infer<typeof uploadTaskFilePayloadSchema>;
 export type UpdateTaskDescriptionPayload = z.infer<typeof updateTaskDescriptionPayloadSchema>;
+export type UpdateTaskTitlePayload = z.infer<typeof updateTaskTitlePayloadSchema>;
 export type AssignTaskPayload = z.infer<typeof assignTaskPayloadSchema>;
 export type TaskFileList = z.infer<typeof fileListSchema>;
 export { fileListSchema };
@@ -130,6 +138,15 @@ export async function updateTaskDescription(
     mode: payload.mode,
     fileIDs: fileIDs.length > 0 ? fileIDs : undefined
   }));
+}
+
+export async function updateTaskTitle(
+  client: LaviyaApiClient,
+  logger: Logger,
+  payload: UpdateTaskTitlePayload
+): Promise<unknown> {
+  logger.info("Updating task title", { taskID: payload.taskID });
+  return readData(await client.updateTaskTitle({ taskID: payload.taskID, title: payload.title }));
 }
 
 export async function assignTask(

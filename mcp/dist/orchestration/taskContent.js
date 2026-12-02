@@ -29,6 +29,11 @@ export const updateTaskDescriptionPayloadSchema = z.object({
     mode: z.enum(["append", "replace"]).optional().describe("append (default) adds to the end of the description; replace overwrites it."),
     ...fileListSchema.shape
 }).strict();
+export const MAX_TASK_TITLE_LENGTH = 255;
+export const updateTaskTitlePayloadSchema = z.object({
+    taskID: z.number().int().positive(),
+    title: z.string().trim().min(1).max(MAX_TASK_TITLE_LENGTH).describe("New title, plain text; trimmed, at most 255 characters.")
+}).strict();
 export const assignTaskPayloadSchema = z.object({
     taskID: z.number().int().positive(),
     assigneeEmails: z.array(z.string().trim().email()).max(MAX_ASSIGNEES).optional()
@@ -85,6 +90,10 @@ export async function updateTaskDescription(client, logger, projectRoot, payload
         mode: payload.mode,
         fileIDs: fileIDs.length > 0 ? fileIDs : undefined
     }));
+}
+export async function updateTaskTitle(client, logger, payload) {
+    logger.info("Updating task title", { taskID: payload.taskID });
+    return readData(await client.updateTaskTitle({ taskID: payload.taskID, title: payload.title }));
 }
 export async function assignTask(client, logger, payload) {
     logger.info("Assigning task", { taskID: payload.taskID, assigneeCount: payload.assigneeEmails?.length ?? 0 });

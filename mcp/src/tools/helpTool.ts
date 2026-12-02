@@ -108,6 +108,18 @@ const toolHelpCatalog: ToolHelp[] = [
     }
   },
   {
+    name: "laviya_update_task_title",
+    purpose: "Replace a task's title.",
+    notes: [
+      "Use it to fix a title whose characters were lost when the task was created (e.g. Turkish letters saved as '?'), or when the user asks for a new title; confirm a new wording with the user first.",
+      "title is plain text, trimmed, at most 255 characters. Returns the new and the previous title; setting the same title again changes nothing."
+    ],
+    example: {
+      name: "laviya_update_task_title",
+      arguments: { payload: { taskID: 123, title: "Ev şablonlarının mimari detaylarını iyileştir" } }
+    }
+  },
+  {
     name: "laviya_assign_task",
     purpose: "Assign a task to yourself or, with PM permission, to other tenant members.",
     notes: [

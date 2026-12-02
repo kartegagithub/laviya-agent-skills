@@ -299,6 +299,7 @@ MCP tools exposed:
 - `laviya_get_task`
 - `laviya_upload_task_file`
 - `laviya_update_task_description`
+- `laviya_update_task_title`
 - `laviya_assign_task`
 - `laviya_list_sprints`
 - `laviya_create_sprint`
@@ -390,6 +391,10 @@ Tool contracts:
 - `laviya_update_task_description`
   - Input: `{ payload: { taskID, text?, mode?: "append" | "replace", filePaths?, fileIDs? } }`
   - Behavior: uploads `filePaths` with UploadTaskFile, then `POST /api/ai/UpdateTaskDescription`. Plain `text` (escaped) and the files (images inline, other files as links) are appended to the description, or replace it with `mode: "replace"`. Records a description-changed history row.
+- `laviya_update_task_title`
+  - Input: `{ payload: { taskID, title } }` (trimmed, 1-255 characters)
+  - Behavior: `POST /api/ai/UpdateTaskTitle`. Replaces the title and records a title-changed history row (none when the title is the same). Retried like other idempotent calls.
+  - Output: `{ taskID, customTaskID, title, previousTitle }`.
 - `laviya_assign_task`
   - Input: `{ payload: { taskID, assigneeEmails? } }`
   - Behavior: `POST /api/ai/AddTaskAssignees`. Without e-mails the api key owner is assigned. Assigning other tenant members requires PM permission (PM, Director or Admin; HTTP 403 otherwise). Existing assignees are kept.

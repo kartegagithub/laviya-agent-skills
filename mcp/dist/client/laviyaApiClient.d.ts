@@ -56,6 +56,10 @@ export declare class LaviyaApiClient {
         mode?: string;
         fileIDs?: number[];
     }): Promise<unknown>;
+    updateTaskTitle(payload: {
+        taskID: number;
+        title: string;
+    }): Promise<unknown>;
     addTaskAssignees(payload: {
         taskID: number;
         assigneeEmails?: string[];
