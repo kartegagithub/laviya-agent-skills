@@ -484,7 +484,7 @@ const toolHelpCatalog: ToolHelp[] = [
     purpose: "Finish the work on a task: Laviya records the measured time as AI effort, moves the task to Ready for deploy and adds the completion comment.",
     notes: [
       "Effort is measured by the server from laviya_start_task_work to this call; never send or invent hours.",
-      "Call it right after each task is verified, never in a batch at the end. Time shared by tasks worked in parallel is split between them. If you complete late, pass workEndedAt (when the work really ended).",
+      "Call it right after each task is verified, never in a batch at the end. Each task records its own wall-clock time, also when tasks are worked in parallel. If you complete late, pass workEndedAt (when the work really ended).",
       "Without targetStatus the project's Ready for deploy status is used (falling back to ToBeVerified, Processed, Completed). targetStatus ignores case, spaces and punctuation.",
       "Safe to retry for the same sessionID, even with a reworded comment or a corrected targetStatus: steps already done are not repeated. Rejected statuses cannot be a target."
     ],

@@ -90,7 +90,7 @@ Take the to-do items one at a time, in order (children before closing their pare
    - Laviya measures the time between start and complete and records it as AI effort; never send or estimate hours yourself.
    - The task moves to the project's Ready for deploy status. Pass `targetStatus` only when the user names another status, and tell the user if the returned `targetStatus.name` is not Ready for deploy.
    - Never leave finished items open to complete them together at the end, and never wait for the user to ask: the measured time runs until this call, so a late call inflates the AI effort.
-   - When items are worked in parallel (sub-agents, workflows), the worker that finishes an item completes it right away. Time shared by parallel sessions is split between them by the server.
+   - When items are worked in parallel (sub-agents, workflows), the worker that finishes an item completes it right away. Each parallel session records its own wall-clock time.
    - If an item was finished earlier and is completed late anyway, pass `workEndedAt` (ISO 8601 with offset) with the time the work really ended.
    - If the call fails, call it again with the same `taskID` and `sessionID` (the comment or `targetStatus` may be corrected): steps that are already done are not repeated.
 5. Mark the item `Ready for deploy` in the work list and give the user a one-line progress update.
