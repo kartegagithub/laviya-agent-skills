@@ -17,6 +17,8 @@ artifacts for tools such as Cursor and Claude.
 - `cursor/`: Cursor rule artifacts
 - `claude/`: Claude skill artifacts (`SKILL.md` for orchestration, `laviya-delivery-cycle/SKILL.md` for the user-driven delivery cycle, `laviya-prd-intake/SKILL.md` for turning a PRD into Laviya work)
 - `docs/`: setup, npm publishing, and end-user onboarding guides (`docs/examples/`: an example PRD)
+- `packages/`: Laviya Bug Reporter SDK releases for Android (Maven), iOS (CocoaPods) and React Native (npm tarball),
+  each with its own changelog (not part of the npm package)
 
 ## Repository Structure
 
