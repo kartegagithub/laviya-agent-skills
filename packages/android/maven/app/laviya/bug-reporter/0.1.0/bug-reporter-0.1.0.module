@@ -85,26 +85,6 @@
           "md5": "6ece434028c9bd7abf0fc11779faf385"
         }
       ]
-    },
-    {
-      "name": "releaseVariantReleaseSourcePublication",
-      "attributes": {
-        "org.gradle.category": "documentation",
-        "org.gradle.dependency.bundling": "external",
-        "org.gradle.docstype": "sources",
-        "org.gradle.usage": "java-runtime"
-      },
-      "files": [
-        {
-          "name": "bug-reporter-0.1.0-sources.jar",
-          "url": "bug-reporter-0.1.0-sources.jar",
-          "size": 39120,
-          "sha512": "4db8a86dc6d583bd6c3a458c344d5410a53b8a9a31fdf60c9573e8b3c96a8c02acbc4d26fc5bca483363b384ff5a1dc8a8f23a932c11b03b6c0f49fa2d367c71",
-          "sha256": "7cfc2f712af50b5e201f148aecde53a9d9b6d1ad88e2806acbaf0df5318e4590",
-          "sha1": "0998bac8953ef300ec45efccaef07f9b3f6c77c0",
-          "md5": "b32a521193c481ebccefdcdc667c04c5"
-        }
-      ]
     }
   ]
 }

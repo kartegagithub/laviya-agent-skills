@@ -1,16 +1,20 @@
 # Laviya Bug Reporter — iOS
 
-One folder per version: the SDK sources as a zip and a podspec that points at it. See [CHANGELOG](CHANGELOG.md).
+One folder per version with the SDK as a **binary XCFramework** (device + simulator, no Swift source) and a podspec
+that vendors it. See [CHANGELOG](CHANGELOG.md).
 
 ```ruby
 # Podfile (iOS 15.0+)
-pod 'LaviyaBugReporter', :podspec => 'https://raw.githubusercontent.com/kartegagithub/laviya-agent-skills/main/packages/ios/0.1.0/LaviyaBugReporter.podspec'
+pod 'LaviyaBugReporter', :podspec => 'https://raw.githubusercontent.com/kartegagithub/laviya-agent-skills/main/packages/ios/<version>/LaviyaBugReporter.podspec'
 ```
 
-Swift Package Manager needs the SDK's git repository (or a binary XCFramework, not built yet), so this folder serves
-CocoaPods only.
+Swift Package Manager: wrap the zip in a `binaryTarget(url:checksum:)` of your own package; the checksum is in
+`LaviyaBugReporter-<version>.xcframework.zip.sha256`.
 
-Start it in tester builds only, with the app's iOS Mobile App Key (Laviya → Settings → App Keys → Mobile App Keys):
+Releases are built on a Mac with `Laviya_Mobile_SDK/ios/scripts/build-xcframework.sh --packages <this folder>/..`
+(Xcode 15+, `brew install xcodegen`). **0.1.0 has not been built yet**: until then there is no iOS package here.
+
+Start it with the app's iOS Mobile App Key (Laviya → Settings → App Keys → Mobile App Keys):
 
 ```swift
 LaviyaBugReporter.start(LaviyaConfig(keyId: "lmk_…", secret: "lms_…"))

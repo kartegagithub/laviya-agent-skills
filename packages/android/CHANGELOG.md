@@ -4,7 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 
 ## [0.1.0] — 2026-12-07
 
-First release. Android 8.0+ (API 26), compile/target SDK 36, Kotlin, Java 17.
+First release. Android 8.0+ (API 26), compile/target SDK 36, Kotlin, Java 17. AAR only (no sources jar).
 
 ### Added
 - `LaviyaBugReporter.start(application, LaviyaConfig)` with a Mobile App Key (`lmk_…` / `lms_…`); `environment`, custom

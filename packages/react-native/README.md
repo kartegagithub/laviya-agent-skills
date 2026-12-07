@@ -12,7 +12,8 @@ The native SDKs come from the sibling folders:
 - **Android**: add `https://raw.githubusercontent.com/kartegagithub/laviya-agent-skills/main/packages/android/maven`
   to the app's repositories; minSdk 26.
 - **iOS**: in the Podfile,
-  `pod 'LaviyaBugReporter', :podspec => 'https://raw.githubusercontent.com/kartegagithub/laviya-agent-skills/main/packages/ios/0.1.0/LaviyaBugReporter.podspec'`.
+  `pod 'LaviyaBugReporter', :podspec => 'https://raw.githubusercontent.com/kartegagithub/laviya-agent-skills/main/packages/ios/0.1.0/LaviyaBugReporter.podspec'`
+  (available once the XCFramework is built, see [ios](../ios/)).
 
 Expo (CNG) apps add both with a config plugin instead of editing `android/` and `ios/`.
 

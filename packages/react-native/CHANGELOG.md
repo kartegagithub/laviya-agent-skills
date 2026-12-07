@@ -4,10 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 
 ## [0.1.0] — 2026-12-07
 
-First release. React Native 0.80+ with the New Architecture (TurboModule).
+First release. React Native 0.80+ with the New Architecture (TurboModule). Ships minified JavaScript with type
+declarations; the only TypeScript source is the codegen spec (`src/NativeLaviyaBugReporter.ts`). The native bridge
+files (Kotlin, Swift, Objective-C++) are source, as in every React Native module: the app compiles them.
 
 Needs: Android `app.laviya:bug-reporter` 0.1.0 ([android](../android/)), iOS `LaviyaBugReporter` ~> 0.1.0
-([ios](../ios/)).
+([ios](../ios/), not built yet: iOS builds of the app wait for it).
 
 ### Added
 - `start({ android, ios, baseUrl, environment, … })` with one Mobile App Key per platform; resolves `false` and

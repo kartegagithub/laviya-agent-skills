@@ -1,7 +1,9 @@
 # Laviya Bug Reporter packages
 
 Release builds of the Laviya Bug Reporter SDK, served straight from this repository until they are on Maven Central,
-CocoaPods trunk and npm. Source: `kartegagithub/Laviya_Mobile_SDK` (private).
+CocoaPods trunk and npm. Source: `kartegagithub/Laviya_Mobile_SDK` (private). This repository is public, so the
+packages carry no SDK source: an AAR without sources jar, a binary XCFramework, minified JavaScript (only the React
+Native bridge files and the codegen spec are source, as React Native requires).
 
 Testers shake the device (or the app calls `show()`) to turn what they see into a Bug task in Laviya: screenshot with
 annotations and redaction, app / platform / version, device details, recent events, errors and failed requests.
@@ -9,7 +11,7 @@ annotations and redaction, app / platform / version, device details, recent even
 | Platform | Folder | Current | Changelog |
 |---|---|---|---|
 | Android (Kotlin, minSdk 26) | [`android/`](android/) | 0.1.0 | [CHANGELOG](android/CHANGELOG.md) |
-| iOS (Swift, iOS 15+) | [`ios/`](ios/) | 0.1.0 | [CHANGELOG](ios/CHANGELOG.md) |
+| iOS (Swift, iOS 15+) | [`ios/`](ios/) | 0.1.0 (not built yet, needs a Mac) | [CHANGELOG](ios/CHANGELOG.md) |
 | React Native (0.80+, New Architecture) | [`react-native/`](react-native/) | 0.1.0 | [CHANGELOG](react-native/CHANGELOG.md) |
 
 Each platform has its own version and changelog. The React Native package needs the Android and iOS packages of a
@@ -26,8 +28,9 @@ compatible version (see its changelog).
 1. Bump the version in `Laviya_Mobile_SDK` (see its `docs/release.md`) and run its tests.
 2. Android: from `Laviya_Mobile_SDK/android`
    `./gradlew :bug-reporter:publishReleasePublicationToLaviyaPackagesRepository -PLAVIYA_PACKAGES_REPO=<this repo>/packages/android/maven`
-3. iOS: zip `ios/Sources/LaviyaBugReporter/**` (paths kept from the SDK repository root) as
-   `ios/<version>/LaviyaBugReporter-<version>.zip`, copy the podspec into `ios/<version>/` with the new version, URL
-   and `sha256`.
-4. React Native: from `Laviya_Mobile_SDK/react-native` `npm test && npm pack --pack-destination <this repo>/packages/react-native`.
-5. Add an entry to each changed platform's `CHANGELOG.md`. Never overwrite a released file: a change is a new version.
+3. iOS, on a Mac: `Laviya_Mobile_SDK/ios/scripts/build-xcframework.sh --packages <this repo>/packages --test`
+   (writes `ios/<version>/` with the XCFramework zip, its sha256 and the podspec).
+4. React Native: from `Laviya_Mobile_SDK/react-native` `npm test && npm pack --pack-destination <this repo>/packages/react-native`
+   (`prepack` builds and minifies `lib/`).
+5. Never add SDK source here (no sources jar, no Swift or TypeScript beyond the React Native bridge and codegen spec).
+6. Add an entry to each changed platform's `CHANGELOG.md`. Never overwrite a released file: a change is a new version.
