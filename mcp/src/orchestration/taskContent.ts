@@ -45,6 +45,15 @@ export const updateTaskTitlePayloadSchema = z.object({
   title: z.string().trim().min(1).max(MAX_TASK_TITLE_LENGTH).describe("New title, plain text; trimmed, at most 255 characters.")
 }).strict();
 
+export const MAX_TASK_EFFORT_MINUTES = 1440;
+
+export const addTaskEffortPayloadSchema = z.object({
+  taskID: z.number().int().positive(),
+  minutes: z.number().int().min(1).max(MAX_TASK_EFFORT_MINUTES).describe("Working minutes, 1-1440."),
+  description: z.string().trim().min(10).max(2000).describe("Plain text: what was done in this time."),
+  effortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("YYYY-MM-DD (UTC) of the work, not in the future. Default today.")
+}).strict();
+
 export const assignTaskPayloadSchema = z.object({
   taskID: z.number().int().positive(),
   assigneeEmails: z.array(z.string().trim().email()).max(MAX_ASSIGNEES).optional()
@@ -54,6 +63,7 @@ export const assignTaskPayloadSchema = z.object({
 export type UploadTaskFilePayload = z.infer<typeof uploadTaskFilePayloadSchema>;
 export type UpdateTaskDescriptionPayload = z.infer<typeof updateTaskDescriptionPayloadSchema>;
 export type UpdateTaskTitlePayload = z.infer<typeof updateTaskTitlePayloadSchema>;
+export type AddTaskEffortPayload = z.infer<typeof addTaskEffortPayloadSchema>;
 export type AssignTaskPayload = z.infer<typeof assignTaskPayloadSchema>;
 export type TaskFileList = z.infer<typeof fileListSchema>;
 export { fileListSchema };
@@ -147,6 +157,15 @@ export async function updateTaskTitle(
 ): Promise<unknown> {
   logger.info("Updating task title", { taskID: payload.taskID });
   return readData(await client.updateTaskTitle({ taskID: payload.taskID, title: payload.title }));
+}
+
+export async function addTaskEffort(
+  client: LaviyaApiClient,
+  logger: Logger,
+  payload: AddTaskEffortPayload
+): Promise<unknown> {
+  logger.info("Adding task effort", { taskID: payload.taskID, minutes: payload.minutes });
+  return readData(await client.addTaskEffort(payload));
 }
 
 export async function assignTask(

@@ -28,6 +28,13 @@ export declare const updateTaskTitlePayloadSchema: z.ZodObject<{
     taskID: z.ZodNumber;
     title: z.ZodString;
 }, z.core.$strict>;
+export declare const MAX_TASK_EFFORT_MINUTES = 1440;
+export declare const addTaskEffortPayloadSchema: z.ZodObject<{
+    taskID: z.ZodNumber;
+    minutes: z.ZodNumber;
+    description: z.ZodString;
+    effortDate: z.ZodOptional<z.ZodString>;
+}, z.core.$strict>;
 export declare const assignTaskPayloadSchema: z.ZodObject<{
     taskID: z.ZodNumber;
     assigneeEmails: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -35,6 +42,7 @@ export declare const assignTaskPayloadSchema: z.ZodObject<{
 export type UploadTaskFilePayload = z.infer<typeof uploadTaskFilePayloadSchema>;
 export type UpdateTaskDescriptionPayload = z.infer<typeof updateTaskDescriptionPayloadSchema>;
 export type UpdateTaskTitlePayload = z.infer<typeof updateTaskTitlePayloadSchema>;
+export type AddTaskEffortPayload = z.infer<typeof addTaskEffortPayloadSchema>;
 export type AssignTaskPayload = z.infer<typeof assignTaskPayloadSchema>;
 export type TaskFileList = z.infer<typeof fileListSchema>;
 export { fileListSchema };
@@ -54,5 +62,6 @@ export declare function uploadTaskFile(client: LaviyaApiClient, logger: Logger, 
 export declare function resolveTaskFileIDs(client: LaviyaApiClient, logger: Logger, projectRoot: string, taskID: number, files: TaskFileList): Promise<number[]>;
 export declare function updateTaskDescription(client: LaviyaApiClient, logger: Logger, projectRoot: string, payload: UpdateTaskDescriptionPayload): Promise<unknown>;
 export declare function updateTaskTitle(client: LaviyaApiClient, logger: Logger, payload: UpdateTaskTitlePayload): Promise<unknown>;
+export declare function addTaskEffort(client: LaviyaApiClient, logger: Logger, payload: AddTaskEffortPayload): Promise<unknown>;
 export declare function assignTask(client: LaviyaApiClient, logger: Logger, payload: AssignTaskPayload): Promise<unknown>;
 //# sourceMappingURL=taskContent.d.ts.map

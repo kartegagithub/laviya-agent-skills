@@ -300,6 +300,7 @@ MCP tools exposed:
 - `laviya_upload_task_file`
 - `laviya_update_task_description`
 - `laviya_update_task_title`
+- `laviya_add_task_effort`
 - `laviya_assign_task`
 - `laviya_list_sprints`
 - `laviya_create_sprint`
@@ -395,6 +396,10 @@ Tool contracts:
   - Input: `{ payload: { taskID, title } }` (trimmed, 1-255 characters)
   - Behavior: `POST /api/ai/UpdateTaskTitle`. Replaces the title and records a title-changed history row (none when the title is the same). Retried like other idempotent calls.
   - Output: `{ taskID, customTaskID, title, previousTitle }`.
+- `laviya_add_task_effort`
+  - Input: `{ payload: { taskID, minutes, description, effortDate? } }` (`minutes` 1-1440, `description` 10-2000 characters, `effortDate` YYYY-MM-DD UTC, default today, not in the future)
+  - Behavior: `POST /api/ai/AddTaskEffort`. Records AI effort of the api key owner for work no `laviya_start_task_work` session measured (e.g. the task was created after the work). Never retried: each call adds an entry.
+  - Output: `{ taskID, customTaskID, minutes, effortDate, actualEffort }` (`actualEffort` = the task's total effort in minutes).
 - `laviya_assign_task`
   - Input: `{ payload: { taskID, assigneeEmails? } }`
   - Behavior: `POST /api/ai/AddTaskAssignees`. Without e-mails the api key owner is assigned. Assigning other tenant members requires PM permission (PM, Director or Admin; HTTP 403 otherwise). Existing assignees are kept.

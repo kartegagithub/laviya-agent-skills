@@ -13,6 +13,8 @@ import {
   updateTaskDescriptionPayloadSchema,
   updateTaskTitle,
   updateTaskTitlePayloadSchema,
+  addTaskEffort,
+  addTaskEffortPayloadSchema,
   uploadTaskFile,
   uploadTaskFilePayloadSchema
 } from "../src/orchestration/taskContent.js";
@@ -164,6 +166,33 @@ test("updates the task title with the trimmed text and keeps Turkish characters"
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "   " }).success, false);
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "a".repeat(256) }).success, false);
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5 }).success, false);
+});
+
+test("adds task effort once, without retrying a failed call", async () => {
+  const { requests, restore } = installFetch(() => jsonResponse({ HasFailed: false, Data: { taskID: 5, minutes: 40 } }));
+  try {
+    const result = await addTaskEffort(createClient(), createLogger("error"),
+      addTaskEffortPayloadSchema.parse({ taskID: 5, minutes: 40, description: "  Analysis and implementation ", effortDate: "2026-12-05" }));
+    assert.equal(requests[0]?.url.pathname, "/api/ai/AddTaskEffort");
+    assert.deepEqual(requests[0]?.body, { taskID: 5, minutes: 40, description: "Analysis and implementation", effortDate: "2026-12-05" });
+    assert.deepEqual(result, { taskID: 5, minutes: 40 });
+  } finally {
+    restore();
+  }
+
+  const failing = installFetch(() => jsonResponse({ HasFailed: true }, 503));
+  try {
+    await assert.rejects(addTaskEffort(createClient(), createLogger("error"), addTaskEffortPayloadSchema.parse({ taskID: 5, minutes: 40, description: "Analysis and implementation" })));
+    assert.equal(failing.requests.length, 1);
+  } finally {
+    failing.restore();
+  }
+
+  assert.equal(addTaskEffortPayloadSchema.safeParse({ taskID: 5, minutes: 0, description: "Analysis and implementation" }).success, false);
+  assert.equal(addTaskEffortPayloadSchema.safeParse({ taskID: 5, minutes: 1441, description: "Analysis and implementation" }).success, false);
+  assert.equal(addTaskEffortPayloadSchema.safeParse({ taskID: 5, minutes: 1.5, description: "Analysis and implementation" }).success, false);
+  assert.equal(addTaskEffortPayloadSchema.safeParse({ taskID: 5, minutes: 10, description: "  short  " }).success, false);
+  assert.equal(addTaskEffortPayloadSchema.safeParse({ taskID: 5, minutes: 10, description: "Analysis and implementation", effortDate: "05.12.2026" }).success, false);
 });
 
 function createClient(): LaviyaApiClient {

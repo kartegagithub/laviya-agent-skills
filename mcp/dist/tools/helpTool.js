@@ -477,7 +477,7 @@ const toolHelpCatalog = [
         name: "laviya_complete_task_work",
         purpose: "Finish the work on a task: Laviya records the measured time as AI effort, moves the task to Ready for deploy and adds the completion comment.",
         notes: [
-            "Effort is measured by the server from laviya_start_task_work to this call; never send or invent hours.",
+            "Effort is measured by the server from laviya_start_task_work to this call; never send or invent hours. Real work done before the session started (e.g. the task was created at the end) goes in with laviya_add_task_effort.",
             "Call it right after each task is verified, never in a batch at the end. Each task records its own wall-clock time, also when tasks are worked in parallel. If you complete late, pass workEndedAt (when the work really ended).",
             "Without targetStatus the project's Ready for deploy status is used (falling back to ToBeVerified, Processed, Completed). targetStatus ignores case, spaces and punctuation.",
             "Safe to retry for the same sessionID, even with a reworded comment or a corrected targetStatus: steps already done are not repeated. Rejected statuses cannot be a target."
@@ -491,6 +491,19 @@ const toolHelpCatalog = [
                     comment: "Added CSV export endpoint with paging; unit tests added and passing."
                 }
             }
+        }
+    },
+    {
+        name: "laviya_add_task_effort",
+        purpose: "Record AI effort on a task for work that no laviya_start_task_work session measured.",
+        notes: [
+            "Use it when the task was created or started only after the work was done (start -> complete then measures seconds), or a session was never started. Do not add time a session already measured.",
+            "minutes is the real working time of this conversation (1-1440), not an estimate of a person's effort; description says what was done (10-2000 characters). effortDate (YYYY-MM-DD, UTC) defaults to today and cannot be in the future.",
+            "Each call adds a new entry and is never retried; do not repeat it after a success. The effort counts as your AI effort like a completed session."
+        ],
+        example: {
+            name: "laviya_add_task_effort",
+            arguments: { payload: { taskID: 501, minutes: 40, description: "Analysis and implementation of the CSV export before the task was opened." } }
         }
     },
     {

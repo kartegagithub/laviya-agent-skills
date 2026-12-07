@@ -200,6 +200,15 @@ export class LaviyaApiClient {
             body: payload
         });
     }
+    async addTaskEffort(payload) {
+        // Not retried: every successful call adds an effort entry, so a retry after a timeout could record it twice.
+        return this.request({
+            method: "POST",
+            retryMode: "never",
+            path: "/api/ai/AddTaskEffort",
+            body: payload
+        });
+    }
     async addTaskAssignees(payload) {
         return this.request({
             method: "POST",

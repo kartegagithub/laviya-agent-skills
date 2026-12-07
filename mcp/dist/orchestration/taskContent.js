@@ -34,6 +34,13 @@ export const updateTaskTitlePayloadSchema = z.object({
     taskID: z.number().int().positive(),
     title: z.string().trim().min(1).max(MAX_TASK_TITLE_LENGTH).describe("New title, plain text; trimmed, at most 255 characters.")
 }).strict();
+export const MAX_TASK_EFFORT_MINUTES = 1440;
+export const addTaskEffortPayloadSchema = z.object({
+    taskID: z.number().int().positive(),
+    minutes: z.number().int().min(1).max(MAX_TASK_EFFORT_MINUTES).describe("Working minutes, 1-1440."),
+    description: z.string().trim().min(10).max(2000).describe("Plain text: what was done in this time."),
+    effortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("YYYY-MM-DD (UTC) of the work, not in the future. Default today.")
+}).strict();
 export const assignTaskPayloadSchema = z.object({
     taskID: z.number().int().positive(),
     assigneeEmails: z.array(z.string().trim().email()).max(MAX_ASSIGNEES).optional()
@@ -94,6 +101,10 @@ export async function updateTaskDescription(client, logger, projectRoot, payload
 export async function updateTaskTitle(client, logger, payload) {
     logger.info("Updating task title", { taskID: payload.taskID });
     return readData(await client.updateTaskTitle({ taskID: payload.taskID, title: payload.title }));
+}
+export async function addTaskEffort(client, logger, payload) {
+    logger.info("Adding task effort", { taskID: payload.taskID, minutes: payload.minutes });
+    return readData(await client.addTaskEffort(payload));
 }
 export async function assignTask(client, logger, payload) {
     logger.info("Assigning task", { taskID: payload.taskID, assigneeCount: payload.assigneeEmails?.length ?? 0 });

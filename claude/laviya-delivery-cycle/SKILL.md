@@ -26,6 +26,7 @@ Laviya tools used:
 - `laviya_start_delivery_run`: group tasks that already existed in Laviya into a delivery run (reuses your active run that contains them); returns the run `id`.
 - `laviya_start_task_work`: start the server-measured AI working time on a task (the task moves to the project's Processing status); returns `sessionID`, `customTaskID` and, when the task has Figma or Visily links, `designReferences`.
 - `laviya_complete_task_work`: record the measured time as AI effort, move the task to Ready for deploy and add the completion comment.
+- `laviya_add_task_effort`: record AI effort (`minutes`, `description`, optional `effortDate`) for real work no session measured, e.g. when the task was created only after the work was done. Each call adds an entry; never repeat it and never add time a session already measured.
 
 Everything is written on behalf of the api key owner and carries Laviya's AI marker. Talk to the user in their language; write Laviya titles, descriptions and comments in the language of the work list.
 
@@ -89,6 +90,7 @@ Take the to-do items one at a time, in order (children before closing their pare
    - The comment says what changed, the main files, how it was verified (with results), and anything left for deploy or review.
    - When a screenshot or file helps the reviewer (UI change, report, log), add it with `laviya_add_task_comment` (`filePaths`) or `laviya_update_task_description`; never upload secrets, credentials or files the user did not ask to share.
    - Laviya measures the time between start and complete and records it as AI effort; never send or estimate hours yourself.
+   - If the work was done before its task existed or before `laviya_start_task_work` (the user asked for the task only at the end), the session measures only seconds: record the real working time of this conversation once with `laviya_add_task_effort` before completing, and tell the user the minutes you recorded.
    - The task moves to the project's Ready for deploy status. Pass `targetStatus` only when the user names another status, and tell the user if the returned `targetStatus.name` is not Ready for deploy.
    - Never leave finished items open to complete them together at the end, and never wait for the user to ask: the measured time runs until this call, so a late call inflates the AI effort.
    - When items are worked in parallel (sub-agents, workflows), the worker that finishes an item completes it right away. Each parallel session records its own wall-clock time.

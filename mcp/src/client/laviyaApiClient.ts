@@ -254,6 +254,16 @@ export class LaviyaApiClient {
     });
   }
 
+  async addTaskEffort(payload: { taskID: number; minutes: number; description: string; effortDate?: string }): Promise<unknown> {
+    // Not retried: every successful call adds an effort entry, so a retry after a timeout could record it twice.
+    return this.request({
+      method: "POST",
+      retryMode: "never",
+      path: "/api/ai/AddTaskEffort",
+      body: payload
+    });
+  }
+
   async addTaskAssignees(payload: { taskID: number; assigneeEmails?: string[] }): Promise<unknown> {
     return this.request({
       method: "POST",
