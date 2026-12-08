@@ -10,9 +10,9 @@ annotations and redaction, app / platform / version, device details, recent even
 
 | Platform | Folder | Current | Changelog |
 |---|---|---|---|
-| Android (Kotlin, minSdk 26) | [`android/`](android/) | 0.2.0 | [CHANGELOG](android/CHANGELOG.md) |
-| iOS (Swift, iOS 15+) | [`ios/`](ios/) | 0.2.0 | [CHANGELOG](ios/CHANGELOG.md) |
-| React Native (0.80+, New Architecture) | [`react-native/`](react-native/) | 0.2.0 | [CHANGELOG](react-native/CHANGELOG.md) |
+| Android (Kotlin, minSdk 26) | [`android/`](android/) | 0.3.0 | [CHANGELOG](android/CHANGELOG.md) |
+| iOS (Swift, iOS 15+) | [`ios/`](ios/) | 0.3.0 | [CHANGELOG](ios/CHANGELOG.md) |
+| React Native (0.80+, New Architecture) | [`react-native/`](react-native/) | 0.3.0 | [CHANGELOG](react-native/CHANGELOG.md) |
 
 Each platform has its own version and changelog. The React Native package needs the Android and iOS packages of a
 compatible version (see its changelog).
@@ -23,6 +23,7 @@ compatible version (see its changelog).
 |---|---|---|---|
 | 0.1.0 | 1 | LAVIYA-HMAC-SHA256 v1 | Laviya with Mobile App Keys (migration `AddMobileBugReporter`) |
 | 0.2.0 | 1 (optional task fields) | LAVIYA-HMAC-SHA256 v1 | Laviya with `plugin/mobile/GetTaskOptions` |
+| 0.3.0 | 1 (log attachments) | LAVIYA-HMAC-SHA256 v1 | Laviya accepting attachment kind `log` (older servers: report without the log) |
 
 ## Adding a release
 

@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.3.0] — 2026-12-08
+
+### Added
+- Logs as a task attachment (`attachLogs`, default on): a text file (Laviya stores it as `log-N.txt`) with app and
+  device, the crash of the previous launch and the timeline of screens, taps, network calls, errors and console output
+  (last 1000 lines, at most 1 MB).
+- `captureTaps` (default on): the tapped element's label / id / button text; typed text is never recorded.
+- `captureCrashes` (default on): uncaught exceptions and, on Android 11+, native crashes and ANRs from the system exit records.
+- `captureConsoleLogs` (default on): `log(message, level)`.
+- `setShakeToReport(enabled)` / `isShakeToReportEnabled`: turn shake on or off at runtime, e.g. when the app opens the
+  reporter from its own button with `show()`.
+- The report form remembers folder, status, assignee and tags for the next report (cleared on sign-out).
+
+### Fixed
+- A server without log attachments refuses the whole report: the report is sent again without the log instead of
+  being dropped.
+
+Log attachments need a Laviya backend that accepts attachment kind `log`; older servers get the report without it.
+
 ## [0.2.0] — 2026-12-08
 
 ### Added
