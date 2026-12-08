@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.2.0] — 2026-12-08
+
+### Added
+- Report form fields of the Laviya browser extension: task type (Bug by default), status (first creatable status by
+  default), assignee, tags (at most 20) and estimated effort ("1h 30m", "45m", plain number = minutes). The pickers
+  load their lists from the new `GetTaskOptions` call and search Laviya for more matches.
+- The last task type and priority are remembered.
+
+Needs a Laviya backend with `plugin/mobile/GetTaskOptions`; on an older server the pickers stay empty and reports use
+the server defaults. Contract `schemaVersion` stays 1 (the new fields are optional).
+
 ## [0.1.0] — 2026-12-07
 
 First release. Android 8.0+ (API 26), compile/target SDK 36, Kotlin, Java 17. AAR only (no sources jar).

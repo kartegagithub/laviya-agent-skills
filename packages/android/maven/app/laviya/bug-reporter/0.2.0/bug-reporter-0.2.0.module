@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "app.laviya",
+    "module": "bug-reporter",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bug-reporter-0.2.0.aar",
+          "url": "bug-reporter-0.2.0.aar",
+          "size": 208266,
+          "sha512": "22de94184f304085ae1b03b020f763b307dfbd3c29fdd084f494b703b4814d895c4b3a2f9f6af60962b1de23f3895b217af9ffac14cf19e660a85aa2cf847c46",
+          "sha256": "a9c798bd427291a602d199159ce5aee763d649b163333aace9d5c5a5b6e03ff1",
+          "sha1": "99b25f2a96bfdac52dcb5427660bb125eb3a6007",
+          "md5": "27726c8c3a5aad7404e370632ab4b909"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.17.0"
+          }
+        },
+        {
+          "group": "androidx.work",
+          "module": "work-runtime-ktx",
+          "version": {
+            "requires": "2.11.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bug-reporter-0.2.0.aar",
+          "url": "bug-reporter-0.2.0.aar",
+          "size": 208266,
+          "sha512": "22de94184f304085ae1b03b020f763b307dfbd3c29fdd084f494b703b4814d895c4b3a2f9f6af60962b1de23f3895b217af9ffac14cf19e660a85aa2cf847c46",
+          "sha256": "a9c798bd427291a602d199159ce5aee763d649b163333aace9d5c5a5b6e03ff1",
+          "sha1": "99b25f2a96bfdac52dcb5427660bb125eb3a6007",
+          "md5": "27726c8c3a5aad7404e370632ab4b909"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.2.0] — 2026-12-08
+
+Needs: Android `app.laviya:bug-reporter` 0.2.0, iOS `LaviyaBugReporter` ~> 0.2.0 ([podspec](../ios/0.2.0/LaviyaBugReporter.podspec)).
+The form is native, so the new fields come with the native SDKs; the JavaScript API is unchanged.
+
+### Added
+- Report form fields of the Laviya browser extension: task type (Bug by default), status (first creatable status by
+  default), assignee, tags (at most 20) and estimated effort ("1h 30m", "45m", plain number = minutes). The pickers
+  load their lists from the new `GetTaskOptions` call and search Laviya for more matches.
+- The last task type and priority are remembered.
+
+Needs a Laviya backend with `plugin/mobile/GetTaskOptions`; on an older server the pickers stay empty and reports use
+the server defaults. Contract `schemaVersion` stays 1 (the new fields are optional).
+
 ## [0.1.0] — 2026-12-07
 
 First release. React Native 0.80+ with the New Architecture (TurboModule). Ships minified JavaScript with type
@@ -9,7 +23,7 @@ declarations; the only TypeScript source is the codegen spec (`src/NativeLaviyaB
 files (Kotlin, Swift, Objective-C++) are source, as in every React Native module: the app compiles them.
 
 Needs: Android `app.laviya:bug-reporter` 0.1.0 ([android](../android/)), iOS `LaviyaBugReporter` ~> 0.1.0
-([ios](../ios/), not built yet: iOS builds of the app wait for it).
+([ios](../ios/)).
 
 ### Added
 - `start({ android, ios, baseUrl, environment, … })` with one Mobile App Key per platform; resolves `false` and
