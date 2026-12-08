@@ -12,7 +12,7 @@ Swift Package Manager: wrap the zip in a `binaryTarget(url:checksum:)` of your o
 `LaviyaBugReporter-<version>.xcframework.zip.sha256`.
 
 Releases are built on a Mac with `Laviya_Mobile_SDK/ios/scripts/build-xcframework.sh --packages <this folder>/..`
-(Xcode 15+, `brew install xcodegen`). **0.1.0 has not been built yet**: until then there is no iOS package here.
+(Xcode 15+, `brew install xcodegen`).
 
 Start it with the app's iOS Mobile App Key (Laviya → Settings → App Keys → Mobile App Keys):
 

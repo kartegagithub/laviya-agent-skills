@@ -5,7 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 ## [0.1.0] — 2026-12-07
 
 First release. iOS 15.0+, Swift 5.9, UIKit. Delivered as a binary XCFramework with a podspec (`0.1.0/`), built on a
-Mac with `ios/scripts/build-xcframework.sh` — **not built yet**.
+Mac with `ios/scripts/build-xcframework.sh` (Xcode 27.2; 18 unit tests pass on the iOS simulator).
+XCFramework zip sha256 `8bceb2b0efb9ed77e714a411a4bc5acc99c1cfd171e98dc192f9803ff846cf76`.
 
 ### Added
 - `LaviyaBugReporter.start(LaviyaConfig)` with a Mobile App Key (`lmk_…` / `lms_…`); `environment`, custom `baseUrl`,
@@ -26,6 +27,3 @@ Mac with `ios/scripts/build-xcframework.sh` — **not built yet**.
 - `LaviyaWrapper` for wrapper SDKs (React Native).
 - Turkish and English UI.
 
-### Known limitations
-- Not yet compiled on Xcode: core unit tests are written but have not run, and the UIKit layer has not been built.
-  The package appears here only after `build-xcframework.sh --test` passes on a Mac.
