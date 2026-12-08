@@ -5,7 +5,7 @@
   "description": "Laviya project management: read and update tasks, wikis, sprints and test cases.",
   "websiteUrl": "https://laviya.app",
   "repository": {
-    "url": "https://github.com/kartegagithub/laviya-agent-skills",
+    "url": "https://github.com/kartegagithub/laviya-connect",
     "source": "github"
   },
   "version": "1.0.0",
