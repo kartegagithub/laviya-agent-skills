@@ -20,6 +20,7 @@
     "claude",
     "cursor",
     "docs",
+    "!docs/MCPServerPublish.md",
     "index.js",
     "index.d.ts",
     "README.md"

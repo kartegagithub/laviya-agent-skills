@@ -7,8 +7,7 @@ export type AssetKey =
   | "claudePrdIntakeSkill"
   | "cursorRule"
   | "setupGuide"
-  | "installationGuide"
-  | "mcpPublishGuide";
+  | "installationGuide";
 
 export declare const packageRoot: string;
 

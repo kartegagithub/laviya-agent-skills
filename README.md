@@ -130,7 +130,6 @@ laviya-connect/
 - Installation and client setup: [docs/InstallationAndUsage.md](docs/InstallationAndUsage.md)
 - Local MCP server architecture: [mcp/README.md](mcp/README.md)
 - Developer setup: [docs/Setup.md](docs/Setup.md)
-- Publishing to npm and the MCP Registry: [docs/MCPServerPublish.md](docs/MCPServerPublish.md)
 
 ## Developing
 

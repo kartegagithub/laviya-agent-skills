@@ -14,8 +14,7 @@ export const assetRelativePaths = Object.freeze({
   claudePrdIntakeSkill: "claude/laviya-prd-intake/SKILL.md",
   cursorRule: "cursor/.cursor/rules/laviya-orchestrator.mdc",
   setupGuide: "docs/Setup.md",
-  installationGuide: "docs/InstallationAndUsage.md",
-  mcpPublishGuide: "docs/MCPServerPublish.md"
+  installationGuide: "docs/InstallationAndUsage.md"
 });
 
 function normalizeRelativePath(relativePath) {

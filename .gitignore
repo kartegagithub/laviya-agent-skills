@@ -421,3 +421,7 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Internal: only for Laviya developers (release and publishing), kept locally, not in the public repo
+docs/MCPServerPublish.md
+.agents/
