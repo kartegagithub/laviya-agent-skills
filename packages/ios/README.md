@@ -1,7 +1,7 @@
 # Laviya Bug Reporter — iOS
 
 One folder per version with the SDK as a **binary XCFramework** (device + simulator, no Swift source) and a podspec
-that vendors it. See [CHANGELOG](CHANGELOG.md).
+that vendors it. See [CHANGELOG](CHANGELOG.md). All start options, shake / `show()` and who gets the reporter: [CONFIGURATION](../CONFIGURATION.md).
 
 ```ruby
 # Podfile (iOS 15.0+)

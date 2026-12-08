@@ -1,7 +1,7 @@
 # Laviya Bug Reporter — React Native
 
 `@laviya/react-native-bug-reporter`, a TurboModule over the Android and iOS SDKs (React Native 0.80+, New
-Architecture). See [CHANGELOG](CHANGELOG.md).
+Architecture). See [CHANGELOG](CHANGELOG.md). All start options, shake / `show()` and who gets the reporter: [CONFIGURATION](../CONFIGURATION.md).
 
 ```sh
 npm install https://raw.githubusercontent.com/kartegagithub/laviya-agent-skills/main/packages/react-native/laviya-react-native-bug-reporter-0.1.0.tgz

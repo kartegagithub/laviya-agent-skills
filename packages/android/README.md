@@ -1,6 +1,6 @@
 # Laviya Bug Reporter — Android
 
-Maven repository in [`maven/`](maven/): `app.laviya:bug-reporter` (AAR, no sources jar). See [CHANGELOG](CHANGELOG.md).
+Maven repository in [`maven/`](maven/): `app.laviya:bug-reporter` (AAR, no sources jar). See [CHANGELOG](CHANGELOG.md). All start options, shake / `show()` and who gets the reporter: [CONFIGURATION](../CONFIGURATION.md).
 
 ```kotlin
 // settings.gradle.kts
