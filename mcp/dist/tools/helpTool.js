@@ -466,6 +466,7 @@ const toolHelpCatalog = [
         notes: [
             "The task moves to the project's Processing status. Calling it again returns the open session and keeps the first start time.",
             "Keep the returned sessionID and pass it to laviya_complete_task_work.",
+            "If isReplay is true and startedAt is earlier than this conversation (e.g. hours or days ago), an old session is still open: completing it records all the time since then. Tell the user, and after laviya_complete_task_work correct the entry with laviya_update_task_effort.",
             "Pass deliveryRunID from laviya_start_delivery_run; without it the task's active run is used or a single-task run is created. A new session uses one unit of the plan's AI quota."
         ],
         example: {
@@ -480,7 +481,8 @@ const toolHelpCatalog = [
             "Effort is measured by the server from laviya_start_task_work to this call; never send or invent hours. Real work done before the session started (e.g. the task was created at the end) goes in with laviya_add_task_effort.",
             "Call it right after each task is verified, never in a batch at the end. Each task records its own wall-clock time, also when tasks are worked in parallel. If you complete late, pass workEndedAt (when the work really ended).",
             "Without targetStatus the project's Ready for deploy status is used (falling back to ToBeVerified, Processed, Completed). targetStatus ignores case, spaces and punctuation.",
-            "Safe to retry for the same sessionID, even with a reworded comment or a corrected targetStatus: steps already done are not repeated. Rejected statuses cannot be a target."
+            "Safe to retry for the same sessionID, even with a reworded comment or a corrected targetStatus: steps already done are not repeated. Rejected statuses cannot be a target.",
+            "Check durationMinutes in the result. If it is far from the real working time of this work (e.g. the session was opened long before), correct the entry with laviya_list_task_efforts and laviya_update_task_effort, and tell the user."
         ],
         example: {
             name: "laviya_complete_task_work",
@@ -504,6 +506,43 @@ const toolHelpCatalog = [
         example: {
             name: "laviya_add_task_effort",
             arguments: { payload: { taskID: 501, minutes: 40, description: "Analysis and implementation of the CSV export before the task was opened." } }
+        }
+    },
+    {
+        name: "laviya_list_task_efforts",
+        purpose: "List the effort entries of a task to check what was recorded and find a wrong entry.",
+        notes: [
+            "Entries are newest first with effortID, minutes, effortDate, isAIEffort, contributorName, description and sessionID (the laviya_start_task_work session that recorded it).",
+            "canEdit is true only for your own AI entries; laviya_update_task_effort and laviya_remove_task_effort cannot change other entries. Ask a person to fix those in Laviya."
+        ],
+        example: {
+            name: "laviya_list_task_efforts",
+            arguments: { payload: { taskID: 501 } }
+        }
+    },
+    {
+        name: "laviya_update_task_effort",
+        purpose: "Correct the minutes (and optionally date or description) of your own wrong AI effort entry.",
+        notes: [
+            "Use it when an entry is far from the real working time, e.g. a session left open for hours or days was completed. minutes is the real working time (1-1440), not an estimate of a person's effort.",
+            "description and effortDate keep their stored value when omitted. An entry recorded by laviya_complete_task_work also corrects its session's time in the delivery run.",
+            "Tell the user which entry you changed, from how many minutes to how many."
+        ],
+        example: {
+            name: "laviya_update_task_effort",
+            arguments: { payload: { taskID: 501, effortID: 9001, minutes: 25 } }
+        }
+    },
+    {
+        name: "laviya_remove_task_effort",
+        purpose: "Remove your own AI effort entry that should not exist (recorded twice or on the wrong task).",
+        notes: [
+            "To fix a wrong duration use laviya_update_task_effort instead. Not retried: after a success the entry is gone.",
+            "Tell the user which entry you removed."
+        ],
+        example: {
+            name: "laviya_remove_task_effort",
+            arguments: { payload: { taskID: 501, effortID: 9001 } }
         }
     },
     {

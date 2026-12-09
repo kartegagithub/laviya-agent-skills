@@ -100,7 +100,7 @@ All tools return the Laviya API envelope as JSON text: `{ HasFailed, Messages, D
 
 | Area | Tools |
 |---|---|
-| Tasks | `laviya_list_tasks`, `laviya_get_task`, `laviya_create_tasks`, `laviya_update_task_title`, `laviya_update_task_description`, `laviya_assign_task`, `laviya_add_task_comment`, `laviya_upload_task_file`, `laviya_add_task_effort` |
+| Tasks | `laviya_list_tasks`, `laviya_get_task`, `laviya_create_tasks`, `laviya_update_task_title`, `laviya_update_task_description`, `laviya_assign_task`, `laviya_add_task_comment`, `laviya_upload_task_file`, `laviya_add_task_effort`, `laviya_list_task_efforts`, `laviya_update_task_effort`, `laviya_remove_task_effort` |
 | Links and tags | `laviya_list_task_links`, `laviya_add_task_link`, `laviya_remove_task_link`, `laviya_list_tags`, `laviya_update_task_tags` |
 | Planning | `laviya_list_projects`, `laviya_list_sprints`, `laviya_create_sprint`, `laviya_assign_tasks_to_sprint`, `laviya_list_progress_payments`, `laviya_assign_tasks_to_progress_payment` |
 | Test cases | `laviya_list_test_cases`, `laviya_create_test_cases`, `laviya_report_test_result` |

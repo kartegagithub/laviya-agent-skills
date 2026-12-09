@@ -63,6 +63,9 @@ test("MCP runtime initializes and exposes tools, prompts, resources, and diagnos
     assert.ok(tools.tools.some((tool) => tool.name === "laviya_update_task_tags"));
     assert.ok(tools.tools.some((tool) => tool.name === "laviya_update_task_title"));
     assert.ok(tools.tools.some((tool) => tool.name === "laviya_add_task_effort"));
+    assert.ok(tools.tools.some((tool) => tool.name === "laviya_list_task_efforts"));
+    assert.ok(tools.tools.some((tool) => tool.name === "laviya_update_task_effort"));
+    assert.ok(tools.tools.some((tool) => tool.name === "laviya_remove_task_effort"));
     assert.ok(tools.tools.some((tool) => tool.name === "laviya_list_test_cases"));
     assert.ok(tools.tools.some((tool) => tool.name === "laviya_create_test_cases"));
     assert.ok(tools.tools.some((tool) => tool.name === "laviya_report_test_result"));

@@ -54,6 +54,23 @@ export const addTaskEffortPayloadSchema = z.object({
   effortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("YYYY-MM-DD (UTC) of the work, not in the future. Default today.")
 }).strict();
 
+export const listTaskEffortsPayloadSchema = z.object({
+  taskID: z.number().int().positive()
+}).strict();
+
+export const updateTaskEffortPayloadSchema = z.object({
+  taskID: z.number().int().positive(),
+  effortID: z.number().int().positive().describe("effortID from laviya_list_task_efforts."),
+  minutes: z.number().int().min(1).max(MAX_TASK_EFFORT_MINUTES).describe("Real working minutes, 1-1440."),
+  description: z.string().trim().min(10).max(2000).optional().describe("Plain text: what was done in this time. Omit to keep the stored text."),
+  effortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("YYYY-MM-DD (UTC) of the work, not in the future. Omit to keep the stored date.")
+}).strict();
+
+export const removeTaskEffortPayloadSchema = z.object({
+  taskID: z.number().int().positive(),
+  effortID: z.number().int().positive().describe("effortID from laviya_list_task_efforts.")
+}).strict();
+
 export const assignTaskPayloadSchema = z.object({
   taskID: z.number().int().positive(),
   assigneeEmails: z.array(z.string().trim().email()).max(MAX_ASSIGNEES).optional()
@@ -64,6 +81,9 @@ export type UploadTaskFilePayload = z.infer<typeof uploadTaskFilePayloadSchema>;
 export type UpdateTaskDescriptionPayload = z.infer<typeof updateTaskDescriptionPayloadSchema>;
 export type UpdateTaskTitlePayload = z.infer<typeof updateTaskTitlePayloadSchema>;
 export type AddTaskEffortPayload = z.infer<typeof addTaskEffortPayloadSchema>;
+export type ListTaskEffortsPayload = z.infer<typeof listTaskEffortsPayloadSchema>;
+export type UpdateTaskEffortPayload = z.infer<typeof updateTaskEffortPayloadSchema>;
+export type RemoveTaskEffortPayload = z.infer<typeof removeTaskEffortPayloadSchema>;
 export type AssignTaskPayload = z.infer<typeof assignTaskPayloadSchema>;
 export type TaskFileList = z.infer<typeof fileListSchema>;
 export { fileListSchema };
@@ -166,6 +186,28 @@ export async function addTaskEffort(
 ): Promise<unknown> {
   logger.info("Adding task effort", { taskID: payload.taskID, minutes: payload.minutes });
   return readData(await client.addTaskEffort(payload));
+}
+
+export async function listTaskEfforts(client: LaviyaApiClient, payload: ListTaskEffortsPayload): Promise<unknown> {
+  return readData(await client.listTaskEfforts(payload.taskID));
+}
+
+export async function updateTaskEffort(
+  client: LaviyaApiClient,
+  logger: Logger,
+  payload: UpdateTaskEffortPayload
+): Promise<unknown> {
+  logger.info("Updating task effort", { taskID: payload.taskID, effortID: payload.effortID, minutes: payload.minutes });
+  return readData(await client.updateTaskEffort(payload));
+}
+
+export async function removeTaskEffort(
+  client: LaviyaApiClient,
+  logger: Logger,
+  payload: RemoveTaskEffortPayload
+): Promise<unknown> {
+  logger.info("Removing task effort", { taskID: payload.taskID, effortID: payload.effortID });
+  return readData(await client.removeTaskEffort(payload));
 }
 
 export async function assignTask(

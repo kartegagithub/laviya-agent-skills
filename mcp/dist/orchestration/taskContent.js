@@ -41,6 +41,20 @@ export const addTaskEffortPayloadSchema = z.object({
     description: z.string().trim().min(10).max(2000).describe("Plain text: what was done in this time."),
     effortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("YYYY-MM-DD (UTC) of the work, not in the future. Default today.")
 }).strict();
+export const listTaskEffortsPayloadSchema = z.object({
+    taskID: z.number().int().positive()
+}).strict();
+export const updateTaskEffortPayloadSchema = z.object({
+    taskID: z.number().int().positive(),
+    effortID: z.number().int().positive().describe("effortID from laviya_list_task_efforts."),
+    minutes: z.number().int().min(1).max(MAX_TASK_EFFORT_MINUTES).describe("Real working minutes, 1-1440."),
+    description: z.string().trim().min(10).max(2000).optional().describe("Plain text: what was done in this time. Omit to keep the stored text."),
+    effortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("YYYY-MM-DD (UTC) of the work, not in the future. Omit to keep the stored date.")
+}).strict();
+export const removeTaskEffortPayloadSchema = z.object({
+    taskID: z.number().int().positive(),
+    effortID: z.number().int().positive().describe("effortID from laviya_list_task_efforts.")
+}).strict();
 export const assignTaskPayloadSchema = z.object({
     taskID: z.number().int().positive(),
     assigneeEmails: z.array(z.string().trim().email()).max(MAX_ASSIGNEES).optional()
@@ -105,6 +119,17 @@ export async function updateTaskTitle(client, logger, payload) {
 export async function addTaskEffort(client, logger, payload) {
     logger.info("Adding task effort", { taskID: payload.taskID, minutes: payload.minutes });
     return readData(await client.addTaskEffort(payload));
+}
+export async function listTaskEfforts(client, payload) {
+    return readData(await client.listTaskEfforts(payload.taskID));
+}
+export async function updateTaskEffort(client, logger, payload) {
+    logger.info("Updating task effort", { taskID: payload.taskID, effortID: payload.effortID, minutes: payload.minutes });
+    return readData(await client.updateTaskEffort(payload));
+}
+export async function removeTaskEffort(client, logger, payload) {
+    logger.info("Removing task effort", { taskID: payload.taskID, effortID: payload.effortID });
+    return readData(await client.removeTaskEffort(payload));
 }
 export async function assignTask(client, logger, payload) {
     logger.info("Assigning task", { taskID: payload.taskID, assigneeCount: payload.assigneeEmails?.length ?? 0 });

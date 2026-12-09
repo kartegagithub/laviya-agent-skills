@@ -264,6 +264,35 @@ export class LaviyaApiClient {
     });
   }
 
+  async listTaskEfforts(taskID: number): Promise<unknown> {
+    return this.request({
+      method: "GET",
+      retryMode: "safe",
+      path: "/api/ai/ListTaskEfforts",
+      query: { TaskID: String(taskID) }
+    });
+  }
+
+  async updateTaskEffort(payload: { taskID: number; effortID: number; minutes: number; description?: string; effortDate?: string }): Promise<unknown> {
+    // Sets the entry to the given values, so repeating it changes nothing more.
+    return this.request({
+      method: "POST",
+      retryMode: "idempotent",
+      path: "/api/ai/UpdateTaskEffort",
+      body: payload
+    });
+  }
+
+  async removeTaskEffort(payload: { taskID: number; effortID: number }): Promise<unknown> {
+    // Not retried: a retry after a removal that went through would only report "not found".
+    return this.request({
+      method: "POST",
+      retryMode: "never",
+      path: "/api/ai/RemoveTaskEffort",
+      body: payload
+    });
+  }
+
   async addTaskAssignees(payload: { taskID: number; assigneeEmails?: string[] }): Promise<unknown> {
     return this.request({
       method: "POST",

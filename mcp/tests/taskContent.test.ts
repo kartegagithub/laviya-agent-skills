@@ -15,6 +15,11 @@ import {
   updateTaskTitlePayloadSchema,
   addTaskEffort,
   addTaskEffortPayloadSchema,
+  listTaskEfforts,
+  removeTaskEffort,
+  removeTaskEffortPayloadSchema,
+  updateTaskEffort,
+  updateTaskEffortPayloadSchema,
   uploadTaskFile,
   uploadTaskFilePayloadSchema
 } from "../src/orchestration/taskContent.js";
@@ -166,6 +171,36 @@ test("updates the task title with the trimmed text and keeps Turkish characters"
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "   " }).success, false);
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "a".repeat(256) }).success, false);
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5 }).success, false);
+});
+
+test("lists, corrects and removes a task effort entry", async () => {
+  const { requests, restore } = installFetch(() => jsonResponse({ HasFailed: false, Data: { taskID: 5 } }));
+  try {
+    await listTaskEfforts(createClient(), { taskID: 5 });
+    await updateTaskEffort(createClient(), createLogger("error"), updateTaskEffortPayloadSchema.parse({ taskID: 5, effortID: 9, minutes: 25 }));
+    await removeTaskEffort(createClient(), createLogger("error"), removeTaskEffortPayloadSchema.parse({ taskID: 5, effortID: 9 }));
+    assert.equal(requests[0]?.url.pathname, "/api/ai/ListTaskEfforts");
+    assert.equal(requests[0]?.url.searchParams.get("TaskID"), "5");
+    assert.equal(requests[1]?.url.pathname, "/api/ai/UpdateTaskEffort");
+    assert.deepEqual(requests[1]?.body, { taskID: 5, effortID: 9, minutes: 25 });
+    assert.equal(requests[2]?.url.pathname, "/api/ai/RemoveTaskEffort");
+    assert.deepEqual(requests[2]?.body, { taskID: 5, effortID: 9 });
+  } finally {
+    restore();
+  }
+
+  assert.equal(updateTaskEffortPayloadSchema.safeParse({ taskID: 5, effortID: 9, minutes: 0 }).success, false);
+  assert.equal(updateTaskEffortPayloadSchema.safeParse({ taskID: 5, effortID: 9, minutes: 1441 }).success, false);
+  assert.equal(updateTaskEffortPayloadSchema.safeParse({ taskID: 5, minutes: 25 }).success, false);
+  assert.equal(updateTaskEffortPayloadSchema.safeParse({ taskID: 5, effortID: 9, minutes: 25, description: "short" }).success, false);
+
+  const failing = installFetch(() => jsonResponse({ HasFailed: true }, 503));
+  try {
+    await assert.rejects(removeTaskEffort(createClient(), createLogger("error"), { taskID: 5, effortID: 9 }));
+    assert.equal(failing.requests.length, 1);
+  } finally {
+    failing.restore();
+  }
 });
 
 test("adds task effort once, without retrying a failed call", async () => {

@@ -66,6 +66,18 @@ export declare class LaviyaApiClient {
         description: string;
         effortDate?: string;
     }): Promise<unknown>;
+    listTaskEfforts(taskID: number): Promise<unknown>;
+    updateTaskEffort(payload: {
+        taskID: number;
+        effortID: number;
+        minutes: number;
+        description?: string;
+        effortDate?: string;
+    }): Promise<unknown>;
+    removeTaskEffort(payload: {
+        taskID: number;
+        effortID: number;
+    }): Promise<unknown>;
     addTaskAssignees(payload: {
         taskID: number;
         assigneeEmails?: string[];

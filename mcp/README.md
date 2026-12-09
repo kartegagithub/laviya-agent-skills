@@ -301,6 +301,9 @@ MCP tools exposed:
 - `laviya_update_task_description`
 - `laviya_update_task_title`
 - `laviya_add_task_effort`
+- `laviya_list_task_efforts`
+- `laviya_update_task_effort`
+- `laviya_remove_task_effort`
 - `laviya_assign_task`
 - `laviya_list_sprints`
 - `laviya_create_sprint`
@@ -400,6 +403,18 @@ Tool contracts:
   - Input: `{ payload: { taskID, minutes, description, effortDate? } }` (`minutes` 1-1440, `description` 10-2000 characters, `effortDate` YYYY-MM-DD UTC, default today, not in the future)
   - Behavior: `POST /api/ai/AddTaskEffort`. Records AI effort of the api key owner for work no `laviya_start_task_work` session measured (e.g. the task was created after the work). Never retried: each call adds an entry.
   - Output: `{ taskID, customTaskID, minutes, effortDate, actualEffort }` (`actualEffort` = the task's total effort in minutes).
+- `laviya_list_task_efforts`
+  - Input: `{ payload: { taskID } }`
+  - Behavior: `GET /api/ai/ListTaskEfforts`. Read-only list of the task's effort entries, newest first.
+  - Output: `{ taskID, customTaskID, actualEffort, estimatedEffort, efforts: [{ effortID, minutes, effortDate, isAIEffort, contributorID, contributorName, description, sessionID, canEdit }] }` (`canEdit` = your own AI entry; `sessionID` = the work session that recorded it).
+- `laviya_update_task_effort`
+  - Input: `{ payload: { taskID, effortID, minutes, description?, effortDate? } }` (`minutes` 1-1440; omitted `description` / `effortDate` keep the stored value)
+  - Behavior: `POST /api/ai/UpdateTaskEffort`. Corrects your own AI entry (e.g. a session left open for days); the task's actual and estimated effort move by the difference, and an entry of a work session also corrects that session's time. Other entries return HTTP 422.
+  - Output: `{ taskID, customTaskID, effortID, previousMinutes, minutes, effortDate, removed: false, sessionID, actualEffort }`.
+- `laviya_remove_task_effort`
+  - Input: `{ payload: { taskID, effortID } }`
+  - Behavior: `POST /api/ai/RemoveTaskEffort`. Removes your own AI entry (recorded twice or on the wrong task). Never retried.
+  - Output: `{ taskID, customTaskID, effortID, previousMinutes, removed: true, sessionID, actualEffort }`.
 - `laviya_assign_task`
   - Input: `{ payload: { taskID, assigneeEmails? } }`
   - Behavior: `POST /api/ai/AddTaskAssignees`. Without e-mails the api key owner is assigned. Assigning other tenant members requires PM permission (PM, Director or Admin; HTTP 403 otherwise). Existing assignees are kept.
