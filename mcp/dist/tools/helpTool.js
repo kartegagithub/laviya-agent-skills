@@ -467,7 +467,8 @@ const toolHelpCatalog = [
             "The task moves to the project's Processing status. Calling it again returns the open session and keeps the first start time.",
             "Keep the returned sessionID and pass it to laviya_complete_task_work.",
             "If isReplay is true and startedAt is earlier than this conversation (e.g. hours or days ago), an old session is still open: completing it records all the time since then. Tell the user, and after laviya_complete_task_work correct the entry with laviya_update_task_effort.",
-            "Pass deliveryRunID from laviya_start_delivery_run; without it the task's active run is used or a single-task run is created. A new session uses one unit of the plan's AI quota."
+            "Pass deliveryRunID from laviya_start_delivery_run; without it the task's active run is used or a single-task run is created. A new session uses one unit of the plan's AI quota.",
+            "Sessions and delivery runs left open are stopped by the system 72 hours after they started (the user is notified at 24, 36 and 48 hours) and no effort is recorded for them; laviya_complete_task_work then refuses the session. Split work longer than that into sub-tasks, each with its own session."
         ],
         example: {
             name: "laviya_start_task_work",
